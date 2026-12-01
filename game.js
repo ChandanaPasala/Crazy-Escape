@@ -351,6 +351,8 @@ document.getElementById("homeButton").addEventListener("click", () => {
     gamePaused = true;
 
     document.getElementById("pause-overlay").style.display = "none";
+    document.getElementById("game-header").style.display = "none";
+document.getElementById("mobile-controls").style.display = "none";
 
     document.getElementById("loading-screen").style.display = "none";
     document.getElementById("enemy-character-menu").style.display = "none";

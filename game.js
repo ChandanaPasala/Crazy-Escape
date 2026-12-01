@@ -3050,6 +3050,8 @@ document.getElementById("changeWorldButton")
 
     document.getElementById("pause-overlay").style.display = "none";
     document.getElementById("start-overlay").style.display = "none";
+    document.getElementById("game-header").style.display = "none";
+    document.getElementById("mobile-controls").style.display = "none";
     document.getElementById("environment-menu").style.display = "flex";
 
     statusBox.textContent = "🌍 SELECT YOUR WORLD";

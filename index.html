@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAZY ESCAPE - Panda Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <!-- GAME LOADING SCREEN -->
+<div id="loading-screen">
+
+    <div class="loading-content">
+
+        <h1>🐼 CRAZY ESCAPE</h1>
+
+        <p class="loading-subtitle">
+            THE ULTIMATE ANIMAL ADVENTURE
+        </p>
+
+        <div class="loading-animation">
+    <span>🐼</span>
+    <span>🐰</span>
+    <span>🦊</span>
+    <span>🐱</span>
+</div>
+        <div class="loading-text">
+            PREPARING YOUR ADVENTURE...
+        </div>
+
+        <div class="loading-bar">
+            <div id="loading-progress"></div>
+        </div>
+
+        <p id="loading-percentage">0%</p>
+
+        <p class="loading-tip" id="loadingTip">
+    🐼 GET READY TO RUN!
+</p>
+        <button id="loadingStartButton">
+    🎵 TAP TO START
+</button>
+
+    </div>
+
+</div>
+
+
+<!-- CRAZYVERSE PLAYER SELECTION -->
+<div id="player-character-menu" style="display: none;">
+    <button id="backToLoadingButton" class="back-button">
+    ← BACK
+</button>
+
+    <div class="crazyverse-background">
+        <div class="universe-orb orb-one"></div>
+        <div class="universe-orb orb-two"></div>
+        <div class="universe-orb orb-three"></div>
+    </div>
+
+    <div class="player-selection-header">
+        <p class="dimension-label">✦ DIMENSION 01 · THE HEROES ✦</p>
+        <h1>CHOOSE YOUR LEGEND</h1>
+        <p>Four souls. Four powers. One crazy adventure.</p>
+    </div>
+    <div class="player-island-container">
+
+        <button class="player-character-btn" data-player="panda">
+            <div class="character-island">
+                <div class="island-glow"></div>
+                <div class="character-display">🐼</div>
+                <div class="island-platform"></div>
+            </div>
+            <h3>PANDA</h3>
+            <p>BALANCED PLAYER</p>
+            <span class="character-power">✦ THE GUARDIAN ✦</span>
+        </button>
+
+        <button class="player-character-btn" data-player="fox">
+            <div class="character-island">
+                <div class="island-glow"></div>
+                <div class="character-display">🦊</div>
+                <div class="island-platform"></div>
+            </div>
+            <h3>FOX</h3>
+            <p>FAST RUNNER</p>
+            <span class="character-power">✦ THE SPEEDSTER ✦</span>
+        </button>
+
+        <button class="player-character-btn" data-player="bunny">
+            <div class="character-island">
+                <div class="island-glow"></div>
+                <div class="character-display">🐰</div>
+                <div class="island-platform"></div>
+            </div>
+            <h3>BUNNY</h3>
+            <p>AGILE RUNNER</p>
+            <span class="character-power">✦ THE JUMPER ✦</span>
+        </button>
+
+        <button class="player-character-btn" data-player="cat">
+            <div class="character-island">
+                <div class="island-glow"></div>
+                <div class="character-display">🐱</div>
+                <div class="island-platform"></div>
+            </div>
+            <h3>CAT</h3>
+            <p>SMART RUNNER</p>
+            <span class="character-power">✦ THE DODGER ✦</span>
+        </button>
+
+    </div>
+
+    <div class="player-selection-footer">
+        <p>✧ YOUR DESTINY IS WAITING ✧</p>
+        <button id="confirmPlayerButton">
+            ENTER THE CRAZYVERSE →
+        </button>
+    </div>
+
+</div>
+
+
+<!-- ENEMY CHARACTER SELECTION -->
+<div id="enemy-character-menu" style="display: none;">
+    <button id="backToPlayerButton" class="back-button">
+    ← BACK
+</button>
+
+    <h1>👹 CHOOSE YOUR ENEMY</h1>
+    <p>Who will chase you?</p>
+
+    <div class="environment-options">
+
+        <button class="enemy-character-btn" data-enemy="chicken">
+            🐔
+            <h3>CHICKEN</h3>
+            <p>Angry Chaser</p>
+        </button>
+
+        <button class="enemy-character-btn" data-enemy="wolf">
+            🐺
+            <h3>WOLF</h3>
+            <p>Wild Hunter</p>
+        </button>
+
+        <button class="enemy-character-btn" data-enemy="lion">
+            🦁
+            <h3>LION</h3>
+            <p>King Chaser</p>
+        </button>
+
+        <button class="enemy-character-btn" data-enemy="gorilla">
+            🦍
+            <h3>GORILLA</h3>
+            <p>Powerful Chaser</p>
+        </button>
+
+    </div>
+
+    <button id="confirmEnemyButton">
+        CONTINUE →
+    </button>
+
+</div>
+
+    <div id="environment-menu">
+    <h1>🐼 CRAZY ESCAPE</h1>
+    <h2>CHOOSE YOUR WORLD</h2>
+    <p>Select an environment for your adventure!</p>
+
+    <div class="environment-options">
+        <button id="backToEnemyButton" class="back-button">
+    ← BACK
+</button>
+        <button class="environment-btn" data-environment="forest">
+            🌳
+            <h3>GREEN FOREST</h3>
+            <p>Explore the green forest!</p>
+        </button>
+
+        <button class="environment-btn" data-environment="desert">
+            🏜️
+            <h3>HOT DESERT</h3>
+            <p>Survive the burning desert!</p>
+        </button>
+
+        <button class="environment-btn" data-environment="snow">
+            ❄️
+            <h3>SNOW WORLD</h3>
+            <p>Escape through the icy world!</p>
+        </button>
+
+        <button class="environment-btn" data-environment="volcano">
+            🌋
+            <h3>VOLCANO WORLD</h3>
+            <p>Run through the lava land!</p>
+        </button>
+    </div>
+</div>
+<!-- SPEED SELECTION SCREEN -->
+<div id="speed-menu" style="display: none;">
+    <button id="backToWorldButton" class="back-button">
+    ← BACK
+</button>
+
+    <h1>🐼 CRAZY ESCAPE</h1>
+    <h2>⚡ CHOOSE YOUR SPEED</h2>
+    <p>Select your running challenge!</p>
+
+    <div class="environment-options">
+
+        <button class="speed-btn" data-speed="slow">
+            🐢
+            <h3>SLOW</h3>
+            <p>Relaxed adventure</p>
+        </button>
+
+        <button class="speed-btn" data-speed="normal">
+            🏃
+            <h3>NORMAL</h3>
+            <p>Balanced challenge</p>
+        </button>
+
+        <button class="speed-btn" data-speed="fast">
+            🚀
+            <h3>FAST</h3>
+            <p>Extreme challenge</p>
+        </button>
+
+    </div>
+</div>
+
+<div id="game-header">
+    <!-- CHICKEN ATTACK WARNING -->
+<div id="attackWarning">
+    ⚠️ <span id="attackWarningText">CHICKEN ATTACK!</span>
+</div>
+
+   <div class="top-bar">
+    <button id="changeWorldButton">
+        🌍 CHANGE WORLD
+    </button>
+
+    <h1>🐼 CRAZY ESCAPE</h1>
+
+    <button id="pauseButton">
+        ⏸️ PAUSE
+    </button>
+</div>
+
+    <div class="game-stats">
+        <div id="status">🐼 DISTANCE: 0 m</div>
+        <div id="diamondCounter">💎 Diamonds: 0</div>
+        <div id="comboCounter">🔥 COMBO: 0</div>
+        <div id="score">🪙 SCORE: 0</div>
+        <div id="level">🌳 GREEN FOREST</div>
+         <div id="lives">❤️❤️ LIVES: 2</div>
+         <div id="difficulty">⚡ DIFFICULTY: EASY</div>
+         <div id="speedDisplay">🏃 SPEED: NORMAL</div>
+    </div>
+
+
+
+<!-- POWER UP HUD -->
+
+<div class="powerup-hud">
+
+    <div id="shieldHUD" class="powerup-item">
+        🛡️ SHIELD: <span id="shieldTime">0</span>s
+
+        <div class="progress-track">
+            <div id="shieldBar" class="progress-fill shield-fill"></div>
+        </div>
+    </div>
+
+    <div id="speedHUD" class="powerup-item">
+        ⚡ SPEED: <span id="speedTime">0</span>s
+
+        <div class="progress-track">
+            <div id="speedBar" class="progress-fill speed-fill"></div>
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+<div id="start-overlay">
+    <div class="start-card">
+       <h2 id="readyTitle">🐼 READY FOR CRAZY ESCAPE?</h2>
+<p id="readyDescription">Your world is ready. Help Panda escape!</p>
+        <button id="startGameButton">
+            ▶ START GAME
+        </button>
+    </div>
+</div>
+ <div id="countdown-screen">
+    <h1 id="countdown-text">3</h1>
+</div>
+<!-- PAUSE SCREEN -->
+<div id="pause-overlay">
+    <div class="pause-card">
+
+        <h2 id="pauseTitle">⏸️ GAME PAUSED</h2>
+        <p id="pauseDescription">Take a little break, Panda! 🐼</p>
+
+        <button id="resumeButton">
+            ▶️ RESUME GAME
+        </button>
+
+        <div class="pause-actions">
+
+            <button id="musicToggleButton" title="Music On/Off">
+                🔊
+            </button>
+
+            <button id="homeButton" title="Home">
+                🏠
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<div id="mobile-controls">
+
+    <!-- LEFT SIDE: MOVEMENT -->
+    <div class="left-controls">
+        <button class="move-btn" data-key="ArrowLeft">⬅️</button>
+        <button class="move-btn" data-key="ArrowRight">➡️</button>
+    </div>
+
+    <!-- RIGHT SIDE: FORWARD, BACKWARD AND JUMP -->
+    <div class="right-controls">
+        <button class="move-btn" data-key="ArrowUp">⬆️</button>
+        <button class="move-btn" data-key="ArrowDown">⬇️</button>
+        <button class="move-btn jump-btn" data-key="Space">JUMP</button>
+    </div>
+
+</div>
+
+
+</div>
+    </div>
+
+    <div id="loading">🐼 Preparing Panda's World...</div>
+    <!-- PREMIUM GAME OVER SCREEN -->
+<div id="game-over">
+
+    <div class="game-over-card">
+
+        <div class="game-over-icon">💀</div>
+
+        <h1>GAME OVER!</h1>
+
+        <p id="gameOverDescription">
+            Chicken caught our Panda!
+        </p>
+
+        <div class="final-score-card">
+            <h3>🏆 YOUR FINAL SCORE</h3>
+            <h2 id="finalScore">0</h2>
+            <!-- GAME RESULTS SUMMARY -->
+<div class="results-summary">
+
+    <h3>📊 ADVENTURE RESULTS</h3>
+
+    <div class="result-row">
+        <span>🪙 Coins Collected</span>
+        <strong id="finalCoins">0</strong>
+    </div>
+
+    <div class="result-row">
+        <span>💎 Diamonds Collected</span>
+        <strong id="finalDiamonds">0</strong>
+    </div>
+
+    <div class="result-row">
+        <span>📏 Distance Travelled</span>
+        <strong id="finalDistance">0 m</strong>
+    </div>
+
+    <div class="result-row">
+        <span>❤️ Lives Used</span>
+        <strong id="finalLivesUsed">0</strong>
+    </div>
+
+    <div class="performance-rating">
+        <span>🏅 PERFORMANCE</span>
+        <strong id="performanceRating">S</strong>
+    </div>
+
+</div>
+        </div>
+
+        <div class="game-over-actions">
+
+            <button id="restartButton">
+                🔄 PLAY AGAIN
+            </button>
+
+            <button id="gameOverHomeButton" title="Home">
+                🏠
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <script type="module" src="game.js"></script>
+    <div id="coin-message">🪙 +10</div>
+    <div id="diamond-message">💎 +50 BONUS!</div>
+    <div id="shield-message">🛡️ SHIELD ACTIVATED!</div>
+    <div id="speed-message">⚡ SPEED BOOST!</div>
+    <div id="life-message">❤️ EXTRA LIFE!</div>
+</body>
+</html>

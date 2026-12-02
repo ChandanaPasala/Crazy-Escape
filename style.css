@@ -2117,3 +2117,46 @@ canvas {
     z-index: 9999 !important;
     margin: 0 !important;
 }
+
+
+/* MOBILE GAMEPLAY CONTROLS */
+
+@media (max-width: 750px) {
+    #mobile-controls {
+        position: fixed;
+        bottom: max(15px, env(safe-area-inset-bottom));
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0 15px;
+        box-sizing: border-box;
+        z-index: 1000;
+        pointer-events: none;
+    }
+
+    #mobile-controls .left-controls,
+    #mobile-controls .right-controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        pointer-events: auto;
+    }
+
+    #mobile-controls .move-btn {
+        width: 58px;
+        height: 58px;
+        font-size: 22px;
+        border-radius: 16px;
+        touch-action: none;
+        user-select: none;
+    }
+
+    #mobile-controls .jump-btn {
+        width: 68px;
+        height: 68px;
+        font-size: 15px;
+        font-weight: bold;
+    }
+}
